@@ -26,7 +26,7 @@ jobs:
         run: |
           COMPTE=$(aws sts get-caller-identity --query Account --output text)
           REGISTRE=$COMPTE.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
-          IMAGE=$REGISTRE/llm-lab:${GITHUB_SHA::7}
+          IMAGE=$REGISTRE/llm-app:${GITHUB_SHA::7}
           aws ecr get-login-password | docker login --username AWS --password-stdin $REGISTRE
           docker build -t $IMAGE --build-arg APP_VERSION=${GITHUB_SHA::7} app
           docker push $IMAGE
